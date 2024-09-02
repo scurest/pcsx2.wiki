@@ -119,7 +119,7 @@ The "-XA128" in the filename means "expanded alpha from an original maximum valu
 
 ## Bad face orientation
 
-Face orientation are often wrong.
+Face orientations are often wrong.
 A common pattern is this alternating "checkering" of backwards tris:
 
 ![](face-orientation.png)
