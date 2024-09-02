@@ -9,16 +9,17 @@ The code can be found in the [`feature/3d-screenshot`](https://github.com/scures
 
 2. Play a game until something you want to rip is on-screen.
 
-3. **▶️▶️You MUST be using the Software renderer to take 3D screenshots.◀️◀️**
+> [!IMPORTANT]   
+> You MUST be using the Software renderer to take 3D screenshots.
+>
+> Ensure **Settings ‣ Graphics ‣ Renderer** is set to "Software".
+> You can also toggle it with **Tools ‣ Toggle Software Rendering**.
 
-    Ensure **Settings ‣ Graphics ‣ Renderer** is set to "Software".
-     You can also toggle it with **Tools ‣ Toggle Software Rendering**.
-
-4. To take a shot, pick **Tools ‣ Save Single Frame GS Dump** from the menu, or press **SHIFT + F8**.
+3. To take a shot, pick **Tools ‣ Save Single Frame GS Dump** from the menu, or press **SHIFT + F8**.
 
     If emulation is paused, you won't get the shot until you unpause.
 
-5. Open your data directory with **Tools ‣ Open Data Directory**.
+4. Open your data directory with **Tools ‣ Open Data Directory**.
 The OBJ file and textures are located under `<DATA DIRECTORY>/snaps/screenshots_3d/<GAME NAME>/`.
 
 ## Importing into Blender
