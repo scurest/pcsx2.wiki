@@ -69,8 +69,6 @@ Example: Kingdom Hears. Uses backface culling. Lots of environment garbage, but 
 
 ![](kh-culled.jpg)
 
-(Note: Sources of garbage are the typical jumble of tris near the camera where recovery of the 3D position broke down, and "joiners" between triangle strips.)
-
 ## Selecting by material
 
 Selecting by material and deleting is a good way to clean up lots of unwanted tris (eg. skyboxes, shadows).
