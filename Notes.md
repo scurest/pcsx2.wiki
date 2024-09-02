@@ -1,1 +1,136 @@
-Welcome to the pcsx2 wiki!
+These are some scattered notes for the rough draft of a 3D screenshot feature in PCSX2.
+A working ripper is offered, but it should be considered prototype quality only.
+
+The code can be found in the [`feature/3d-screenshot`](https://github.com/scurest/pcsx2/tree/feature/3d-screenshot) branch.
+
+## Instructions for taking a 3D screenshot
+
+1. Download the latest release. Extract and run the included PCSX2. Do any normal setup (install BIOS files, configure controllers).
+
+2. Play a game until something you want to rip is on-screen.
+
+3. **You MUST be using the Software renderer to take 3D screenshots.**
+Ensure **Settings ‣ Graphics ‣ Renderer** is set to "Software".
+You can also toggle it with **Tools ‣ Toggle Software Rendering**.
+
+4. To take a shot, pick **Tools ‣ Save Single Frame GS Dump** or press **SHIFT + F8**.
+
+    If emulation is paused, you won't get the shot until you unpause.
+
+5. Open your data directory with **Tools ‣ Open Data Directory**.
+The OBJ file and textures are located under `<DATA DIRECTORY>/snaps/screenshots_3d/<GAME NAME>/`.
+
+## Importing into Blender
+
+Import the OBJ into Blender.
+A scale like 0.01 is usually a good starting point.
+You will also want to enable the **Vertex Groups** option.
+
+The model will typically be so huge that just locating it in the viewer is a difficult task, so that's our first step.
+
+Use **View ‣ Frame All** (hotkey: **Home**) to try to fit it in view.
+If the camera zooms out, but the view is blank, it's too big.
+Continue scaling it down and Framing All until it fits in view.
+
+## Culled polygons
+
+There are two vertex groups in the model.
+"Normal" is what the PS2 would have actually drawn and "Culled" is polys it would have skipped.
+This lets you choose if you want to deal with the culled tris or not.
+
+![](vertex-groups.png)
+
+(If you don't have vertex groups, you forgot to enable the **Vertex Groups** option when you imported.)
+
+Rips are often easier to work with *without* the culled tris, at least at first.
+To get rid of them, enter Edit Mode, select everything in the "Culled" group, and hide or delete it.
+Finding the model in the viewer can often be easier with the culled polys hidden too, even if you want to unhide them later.
+
+A typical example:
+
+![](normal-and-culled.png)
+
+Culled tris consist of:
+
+1. Tris that were offscreen. You want these.
+2. If the game uses backface culling, tris that were backfacing. You want these.
+3. Garbage tris. You don't want these.
+
+Example: Chulip. Uses backface culling. Minimal garbage.
+
+![](chulip-culled.png)
+
+Example: FF12. Doesn't use backface culling. Probably easier to delete "Culled".
+
+![](ff12-culled.png)
+
+Example: Kingdom Hears. Uses backface culling. Lots of environment garbage, but character models are clean.
+
+![](kh-culled.jpg)
+
+(Note: Sources of garbage are the typical jumble of tris near the camera where recovery of the 3D position broke down, and "joiners" between triangle strips.)
+
+## Selecting by material
+
+Selecting by material and deleting is a good way to clean up lots of unwanted tris (eg. skyboxes, shadows).
+
+You can also use select by material to find a particular object in the scene
+
+1. Search for a texture that object uses in the dump directory.
+2. Find the material with the same name in mesh's material list.
+3. Select polys by material.
+4. Do **View ‣ Frame Selected**.
+
+Example: Characters models appear to be missing in Klonoa 2, but they are actually just in a weird location and can be found this way.
+
+## Depth axis stretched
+
+Models will always be stretched along the depth axis (global Y, local Z).
+You will need to scale it by sight until it looks right.
+
+I usually view it from above and look for something that should be circular to use as a reference.
+
+## Vertex Color
+
+RGB vertex colors are exported for shading.
+Vertex alpha is NOT exported (not supported by OBJ).
+
+The PS2 usually uses the same modulate formula as the PS1 to combine the vertex color and texture, so I'm just using [the PS1 Blender script](https://raw.githubusercontent.com/scurest/blender-ps1-shader/master/ps1ify.py) to set the Blender shaders.
+
+![](vertex-color.jpg)
+
+## No Normals
+
+There are no normals in the OBJ.
+Normals are never submitted to the GS, only the vertex colors they are turned into.
+
+## Texture alpha channel expansion
+
+PS2 uses the modulate formula `2 * vertexAlpha * textureAlpha` for the alpha channel.
+Many games bake a factor of 0.5 into the texture's alpha channel, effectively removing the factor of 2.
+This means many textures which morally "should" be opaque actually have Alpha=50%.
+
+To fix this, we automatically expand the original range of the alpha channel to cover the full 0-255 range.
+
+![](alpha-expansion.png)
+
+The "-XA128" in the filename means "expanded alpha from an original maximum value of 128".
+
+"-XA0" means the original alpha channel was entirely 0 and was replaced with 255 everywhere.
+
+## Bad face orientation
+
+Face orientation are often wrong.
+A common pattern is this alternating "checkering" of backwards tris:
+
+![](face-orientation.png)
+
+This pattern is caused by triangle strips: each tri in a strip alternates orientation.
+I made an attempt to handle this, which made each strip consistent but unfortunately did not make them correct, so I abandoned it.
+
+## Big Open Problems
+
+1. Can recovery of the 3D positions be improved? Can the "jumble of culled garbage" near the origin be fixed?
+2. Can we automatically distinguish and omit garbage from the culled tris?
+3. Can we automatically determine the correct face orientations?
+4. Export more information for shading (vertex alpha, texture wrapping, etc.) and write a script for PS2 Blender shaders.
