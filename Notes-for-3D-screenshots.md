@@ -5,7 +5,7 @@ The code can be found in the [`feature/3d-screenshot`](https://github.com/scures
 
 ## Instructions for taking a 3D screenshot
 
-1. Download the latest release. Extract and run the included PCSX2. Do any normal setup (install BIOS files, configure controllers).
+1. Download the [latest release](https://github.com/scurest/pcsx2/releases/tag/latest-3d-screenshot). Extract and run the included PCSX2. Do any normal setup (install BIOS files, configure controllers).
 
 2. Play a game until something you want to rip is on-screen.
 
