@@ -31,6 +31,7 @@ You will also want to enable the **Vertex Groups** option.
 You can run this script after import to automatically scale the model to a reasonable size.
 
 ```py
+# Tested with Blender 3.6
 import bpy
 from mathutils import Vector
 
@@ -47,7 +48,7 @@ if obs:
         ob.scale *= target_size / max_axis
 ```
 
-Use **View ‣ Frame All** (hotkey: **Home**) to try to fit it in view.
+Use **View ‣ Frame All** (hotkey: **Home**) to fit it in view.
 
 ## Culled polygons
 
