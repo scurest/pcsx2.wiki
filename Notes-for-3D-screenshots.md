@@ -28,11 +28,26 @@ Import the OBJ into Blender.
 A scale like 0.01 is usually a good starting point.
 You will also want to enable the **Vertex Groups** option.
 
-The model will typically be so huge that just locating it in the viewer is a difficult task, so that's our first step.
+You can run this script after import to automatically scale the model to a reasonable size.
+
+```py
+import bpy
+from mathutils import Vector
+
+# Scale so AABB fits in a cube this size
+target_size = 10
+
+obs = bpy.context.selected_objects
+if obs:
+    bounds = [ob.matrix_world @ Vector(bound) for ob in obs for bound in ob.bound_box]
+    maxs = [max(bound[i] for bound in bounds) for i in range(3)]
+    mins = [min(bound[i] for bound in bounds) for i in range(3)]
+    max_axis = max(maxs[i] - mins[i] for i in range(3))
+    for ob in obs:
+        ob.scale *= target_size / max_axis
+```
 
 Use **View ‣ Frame All** (hotkey: **Home**) to try to fit it in view.
-If the camera zooms out, but the view is blank, it's too big.
-Continue scaling it down and Framing All until it fits in view.
 
 ## Culled polygons
 
