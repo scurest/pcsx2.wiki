@@ -82,7 +82,7 @@ Example: FF12. Doesn't use backface culling. Garbage on characters. Probably eas
 
 ![](ff12-culled.png)
 
-Example: Kingdom Hears. Uses backface culling. Lots of environment garbage, but character models are clean.
+Example: Kingdom Hearts. Uses backface culling. Lots of environment garbage, but character models are clean.
 
 ![](kh-culled.jpg)
 
