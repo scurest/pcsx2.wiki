@@ -62,7 +62,7 @@ Example: Chulip. Uses backface culling. Minimal garbage.
 
 ![](chulip-culled.png)
 
-Example: FF12. Doesn't use backface culling. Probably easier to delete "Culled".
+Example: FF12. Doesn't use backface culling. Garbage on characters. Probably easier to delete "Culled".
 
 ![](ff12-culled.png)
 
