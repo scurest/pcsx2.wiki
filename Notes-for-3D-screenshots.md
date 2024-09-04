@@ -10,8 +10,7 @@ The code can be found in the [`feature/3d-screenshot`](https://github.com/scures
 2. Play a game until something you want to rip is on-screen.
 
 > [!IMPORTANT]   
-> You MUST be using the Software renderer to take 3D screenshots.
->
+> 3D screenshots only work in the Software renderer!
 > Ensure **Settings ‣ Graphics ‣ Renderer** is set to "Software".
 > You can also toggle it with **Tools ‣ Toggle Software Rendering**.
 
