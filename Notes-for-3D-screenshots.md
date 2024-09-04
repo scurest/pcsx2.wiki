@@ -47,7 +47,7 @@ if obs:
         ob.scale *= target_size / max_axis
 ```
 
-Use **View ‣ Frame All** (hotkey: **Home**) to fit it in view.
+Then use **View ‣ Frame All** (hotkey: **Home**) to fit it in view.
 
 ## Culled polygons
 
