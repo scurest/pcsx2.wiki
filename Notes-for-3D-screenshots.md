@@ -27,6 +27,7 @@ Import the OBJ into Blender.
 A scale like 0.01 is usually a good starting point.
 You will also want to enable the **Vertex Groups** option.
 
+The model will usually be too big to see.
 You can run this script after import to automatically scale the model to a reasonable size.
 
 ```py
