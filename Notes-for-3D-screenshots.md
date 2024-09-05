@@ -14,7 +14,7 @@ The code can be found in the [`feature/3d-screenshot`](https://github.com/scures
 > Ensure **Settings ‣ Graphics ‣ Renderer** is set to "Software".
 > You can also toggle it with **Tools ‣ Toggle Software Rendering**.
 
-3. To take a shot, pick **Tools ‣ Save Single Frame GS Dump** from the menu, or press **SHIFT + F8**.
+3. To take a shot, pick **Tools ‣ Save Single Frame GS Dump** from the menu, or press <kbd>Shift</kbd>+<kbd>F8</kbd>.
 If emulation is paused, you won't get the shot until you unpause.
 
 4. Open your data directory with **Tools ‣ Open Data Directory**.
@@ -47,7 +47,7 @@ if obs:
         ob.scale *= target_size / max_axis
 ```
 
-Then use **View ‣ Frame All** (hotkey: **Home**) to fit it in view.
+Then use **View ‣ Frame All** (hotkey: <kbd>Home</kbd>) to fit it in view.
 
 ## Culled polygons
 
