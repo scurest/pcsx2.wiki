@@ -27,7 +27,7 @@ A scale like 0.01 is usually a good starting point.
 You will also want to enable the **Vertex Groups** option.
 
 The model will usually be too big to see.
-You can either keep keep manually guessing scales until you find one that works, or you can run this script after import to automatically scale to a reasonable size.
+You can either keep manually guessing scales until you find one that works, or you can run this script after import to automatically scale to a reasonable size.
 
 ```py
 # Tested with Blender 3.6
