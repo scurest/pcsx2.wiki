@@ -100,7 +100,7 @@ Example: Characters models appear to be missing in Klonoa 2, but they are actual
 
 ## Depth axis stretched
 
-Models will always be stretched along the depth axis (global Y, local Z).
+Models will always be stretched along the depth axis (global Y, local Z in Blender).
 You will need to scale it by sight until it looks right.
 
 I usually view it from above and look for something that should be circular to use as a reference.
