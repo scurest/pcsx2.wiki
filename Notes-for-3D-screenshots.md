@@ -160,7 +160,7 @@ Expecting that games translate and squish the camera-space viewing volume to fit
 
 However we are unable to undo the squishing of the camera-space, resulting in the different scales on the XY and Z axes, and the reliance on 1/z breaks down near the origin as we approach division by zero.
 
-No use is made of the Z/depth value.
+No use is currently made of the Z/depth value.
 
 ## Big Open Problems
 
