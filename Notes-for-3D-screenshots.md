@@ -145,7 +145,7 @@ I made an attempt to handle this, which made each strip consistent but unfortuna
 
 ## How it works
 
-Games generally perform vertex shading on the PS2's vector units (or, less efficiently, the CPU) and submit the resulting vertices to the GS (Graphics Synthesizer, the PS2's GPU).
+Games perform vertex shading on the PS2's vector units (or, less efficiently, the CPU) and submit the resulting vertices to the GS (Graphics Synthesizer, the PS2's GPU).
 
 The ripper sits in front of the GS and only sees the vertices submitted to it.
 There is no visibility into the vector units/vertex shading, which do not appear to have any obvious edges for a ripper to get traction on, such as the PS1's RTPS/NCLIP operations.
