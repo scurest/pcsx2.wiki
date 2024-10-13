@@ -143,6 +143,25 @@ A common pattern is this alternating "checkering" of backwards tris:
 This pattern is caused by triangle strips: each tri in a strip alternates orientation.
 I made an attempt to handle this, which made each strip consistent but unfortunately did not make them correct, so I abandoned it.
 
+## How it works
+
+Games generally perform vertex shading on the PS2's vector units (or, less efficiently, the CPU) and submit the resulting vertices to the GS (Graphics Synthesizer, the PS2's GPU).
+
+The ripper sits in front of the GS and only sees the vertices submitted to it.
+There is no visibility into the vector units/vertex shading, which do not appear to have any obvious edges for a ripper to get traction on, such as the PS1's RTPS/NCLIP operations.
+
+Positional data for a vertex available at the GS comprises
+
+* XY, the vertex coordinate in screen pixels.
+* Z, the depth value to be written into the depth buffer.
+* Q. This should generally be 1/z, where z is the original z value the depth was computed from, which is needed by the GS for perspective-correct UV interpolation.
+
+Expecting that games translate and squish the camera-space viewing volume to fit a standard frustum, then do a perspective divide to convert to orthographic projection, we recover z as 1/Q and use this to undo the perspective divide on XY.
+
+However we are unable to undo the squishing of the camera-space, resulting in the different scales on the XY and Z axes, and the reliance on 1/z breaks down near the origin as we approach division by zero.
+
+No use is made of the Z/depth value.
+
 ## Big Open Problems
 
 1. Can recovery of the 3D positions be improved? Can the "jumble of culled garbage" near the origin be fixed?
