@@ -168,15 +168,15 @@ No use is currently made of the Z/depth value.
 
 The GS can cull tris, but does not perform the cull test itself.
 Instead each tri is submitted with a bit that tells if it should be culled.
-The ripper gets culled tris by simply ignoring this bit (note that this changes the behavior of the GS when taking a shot).
+The ripper gets culled tris by simply ignoring this bit (note that this changes the behavior of the GS when the ripper is running).
 
 (The reason for this design vis-à-vis just not submitted the culled tris at all appears to be that you can keep the same topology, ie. keep precomputed triangle strips going.
 However, some games (Dawn of Mana) do actually appear to just not submit backfacing tris at all.)
 
 Note that not all culled tris are culled because they are backfacing.
-For example, suppose you want to stop one triangle strip and start another.
-A game can simply submit them one after another as one strip.
-Normally this would result in two "garbage" tris joining the two strips, but the game can simply mark those two for culling.
+For example, suppose you want to end one triangle strip and start another.
+A game can simply submit both lists one after another as one strip.
+Normally this would result in two "garbage" tris joining the two strips, but the game can simply mark those two tris for culling.
 
 ## Big Open Problems
 
