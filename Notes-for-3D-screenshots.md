@@ -96,7 +96,7 @@ You can also use select by material to find a particular object in the scene
 3. Select polys by material.
 4. Do **View ‣ Frame Selected**.
 
-Example: Characters models appear to be missing in Klonoa 2, but they are actually just in a weird location and can be found this way.
+Example: Character models appear to be missing in Klonoa 2, but they are actually just in a weird location and can be found this way.
 
 ## Depth axis stretched
 
