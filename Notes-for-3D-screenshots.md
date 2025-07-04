@@ -22,10 +22,10 @@ The OBJ file and textures are located under `<DATA DIRECTORY>/snaps/screenshots_
 
 ## Importing into Blender
 
-Import the OBJ into Blender with **File ‣ Import ‣ Wavefront (.obj)** (or drag and drop).
+Import the OBJ into Blender with **File ‣ Import ‣ Wavefront (.obj)** (or drag and drop it).
 
 The model will usually be very large.
-You can use the "Clamp Bounding Box" option set to, say, 10, to auto-scale it to a reasonable size.
+You can use the **Clamp Bounding Box** option set to, say, 10, to auto-scale it to a reasonable size.
 
 You will also want to enable the **Vertex Groups** option.
 
