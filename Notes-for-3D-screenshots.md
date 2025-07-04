@@ -22,32 +22,12 @@ The OBJ file and textures are located under `<DATA DIRECTORY>/snaps/screenshots_
 
 ## Importing into Blender
 
-Import the OBJ into Blender.
-A scale like 0.01 is usually a good starting point.
+Import the OBJ into Blender with **File ‣ Import ‣ Wavefront (.obj)** (or drag and drop).
+
+The model will usually be very large.
+You can use the "Clamp Bounding Box" option set to, say, 10, to auto-scale it to a reasonable size.
+
 You will also want to enable the **Vertex Groups** option.
-
-The model will usually be too big to see.
-You can either keep manually guessing scales until you find one that works, or you can run this script after import to automatically scale to a reasonable size.
-
-```py
-# Tested with Blender 3.6
-import bpy
-from mathutils import Vector
-
-# Scale so AABB fits in a cube this size
-target_size = 10
-
-obs = bpy.context.selected_objects
-if obs:
-    bounds = [ob.matrix_world @ Vector(bound) for ob in obs for bound in ob.bound_box]
-    maxs = [max(bound[i] for bound in bounds) for i in range(3)]
-    mins = [min(bound[i] for bound in bounds) for i in range(3)]
-    max_axis = max(maxs[i] - mins[i] for i in range(3))
-    for ob in obs:
-        ob.scale *= target_size / max_axis
-```
-
-Then use **View ‣ Frame All** (hotkey: <kbd>Home</kbd>) to fit it in view.
 
 ## Culled polygons
 
